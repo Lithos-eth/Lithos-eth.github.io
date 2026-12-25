@@ -1,0 +1,365 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>bitcoin is public by design | lithos</title>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@800&family=Newsreader&display=swap" rel="stylesheet">
+<style>:root{color-scheme:light dark;--bg:#f6f7ff;--ink:#17123a}@media(prefers-color-scheme:dark){:root{--bg:#100c2b;--ink:#f1efff}}
+body{background:var(--bg);color:var(--ink);font:1.25rem/1.7 Newsreader,Georgia,serif;max-width:40rem;margin:auto;padding:1.5rem}a{color:inherit}
+h1,h2{font-family:'Bricolage Grotesque',sans-serif;line-height:1.15}h1{font-size:clamp(2.2rem,8vw,3.6rem)}h2{margin-top:3rem;border-top:6px solid #ff4f9a;padding-top:1rem}
+blockquote{margin:1.5rem 0;padding:1rem 1.25rem;background:#ffc533;color:#17123a;border-radius:1rem}</style></head><body>
+<a href="index.html">lithos</a>
+<h1>bitcoin is public by design, satoshi knew that came with a privacy problem</h1>
+<p><a href="https://x.com/Lithos_eth/status/2117666343428214790">read the original on x</a></p>
+<main></main>
+<script type="text/plain" id="t">bitcoin lets anyone verify its transaction history without asking a bank for permission
+but that same public record can expose far more about the people using it than many realise. satoshi addressed this in section 10 of the original whitepaper
+since then, researchers and builders have found ways to protect information while keeping transactions verifiable. How far have we come?
+you pay someone in bitcoin
+the payment is confirmed, and the transaction becomes part of a public record
+anyone can look it up
+they can see the inputs, the addresses receiving the outputs, the amounts assigned to those outputs and the block in which the transaction was recorded
+they may not know your name, but if one of your addresses is connected to your identity, the rest of your activity can become easier to investigate
+your salary, savings, business payments and spending habits may leave clues on the same public ledger
+that is a strange trade-off for a system designed to let people move money without a bank
+and it was not a problem Satoshi overlooked
+the original bitcoin whitepaper has a section titled Privacy, It is section 10.
+to understand where blockchain privacy is going, I think we need to go back to what Satoshi actually wrote, look at the work that came before Bitcoin, and then examine what today's privacy systems can and cannot do.
+## before bitcoin, people were already trying to solve this
+the privacy conversation around digital money did not begin with Bitcoin.
+In 1982, David Chaum published Blind Signatures for Untraceable Payments.
+his work explored how a person could obtain a digitally signed payment credential without the issuer being able to link that credential to the eventual payment
+the idea was important because a payment can reveal more than the fact that money changed hands. It can reveal who is dealing with whom, when they deal and how often
+Chaum's work helped establish an important direction for digital cash, but his electronic cash model still involved an issuer
+protecting payment information and removing the need to trust a central institution were separate problems
+other researchers and programmers continued working on those problems
+## the Cypherpunks wanted to push further
+In September 1992, a group of cryptographers, programmers and privacy advocates began organising around a mailing list hosted by John Gilmore.
+The name Cypherpunks came from Jude Milhon, who reportedly used it to describe the people in the group
+their interests went beyond digital money
+they discussed encryption, anonymous communication, digital identity, freedom of information and the ability of individuals to protect themselves using software
+Timothy C. May had written The Crypto Anarchist Manifesto in 1988
+he circulated it electronically in 1992, around the time of the movement's early gatherings
+then, on 9 March 1993, Eric Hughes published A Cypherpunk's Manifesto
+one line from it has remained relevant for more than three decades:
+> Privacy is necessary for an open society in the electronic age.
+But Hughes made another point that is even more useful when thinking about blockchain privacy:
+> Privacy is the power to selectively reveal oneself to the world.
+he wasn't saying that people should hide everything
+he was saying that people should have control over what they reveal
+a shop does not need your entire financial history to sell you something
+a person receiving a payment does not need access to every other transaction in your wallet
+Hughes put it plainly: each party to a transaction should know only what is directly necessary for that transaction
+that idea is still at the centre of the privacy conversation today
+and the Cypherpunks did not believe that privacy would simply be given to people
+they believed it had to be built
+their famous line was:
+> Cypherpunks write code.
+## the ideas that led to bitcoin
+bitcoin did not appear out of nowhere
+several people had already been working on different parts of the digital money problem
+Hashcash (Adam Back, 1997): a proof-of-work system designed to make certain forms of abuse, including email spam, more expensive.
+b-money (Wei Dai, 1998): a proposal for an anonymous, distributed electronic cash system.
+bit gold (Nick Szabo): a proposal for digitally scarce value built around computational work. He later published a detailed description in 2005.
+Reusable Proofs of Work (Hal Finney, 2004): an attempt to make proof-of-work results reusable as transferable digital value.
+these were different proposals
+none was bitcoin, and they did not all solve the same problems
+but they show the research environment Satoshi emerged from
+there was already a serious effort to build digital money that did not depend entirely on banks, governments or central payment processors
+satoshi's whitepaper referenced both Hashcash and b-money
+bitcoin brought together ideas from this earlier work and addressed a difficult question: how can people agree on a shared record of payments without depending on a central institution to prevent someone from spending the same money twice?
+that was the breakthrough and it solved an important problem
+but its answer involved making transactions public and you know that came with a trade-off
+## what Satoshi actually said about privacy
+On 31 October 2008, Satoshi Nakamoto published Bitcoin: A Peer-to-Peer Electronic Cash System
+section 10 is titled privacy
+it begins by comparing bitcoin's public transaction model with the privacy people are accustomed to in traditional banking
+in a bank, transactions are visible to the bank, but the public cannot normally inspect everyone's account history
+bitcoin works differently
+transactions are announced publicly, while users are represented by public keys rather than their real-world names
+Satoshi wrote:
+> The necessity to announce all transactions publicly precludes this method, but privacy can still be maintained by breaking the flow of information in another place: by keeping public keys anonymous.
+his proposed approach included using a new key pair for each transaction so that different payments would be harder to connect to the same person
+but he also acknowledged a weakness
+when multiple inputs are used in one transaction, they reveal that those inputs belong to the same owner under the model he described
+if one of those addresses becomes connected to a real identity, other activity may become easier to associate with that person.
+that is the important distinction
+bitcoin's original design offers pseudonymity, not confidential transactions.
+your real name is not automatically written into the ledger like what happen with your tradition bank
+but the transaction details are public, and information from outside the blockchain can help connect addresses to people
+satoshi did not claim that this was perfect privacy
+he described a way to reduce the connection between public transactions and real-world identities within a system that needed public verification
+## what can someone actually learn from a bitcoin transaction?
+let's take a simple example
+lithos wants to pay emmakun 0.5 BTC
+he creates a transaction using her existing unspent transaction outputs
+the transaction is broadcast, included in a block and recorded on the blockchain
+An outside observer can inspect: the inputs being spent, the output addresses, the value assigned to each output, the transaction fee (the difference between the total inputs and outputs), and the block in which the transaction was confirmed with its timestamp.
+the observer does not automatically know lithos or emmakun real names
+but suppose lithos received funds from an exchange that requires identity verification
+or she published one of her addresses on his website
+an observer may be able to connect that address to her identity
+from there, other transactions can potentially be analysed and linked
+there is another complication: an output may be change returned to the sender rather than a payment to another person
+blockchain analysis often relies on assumptions to identify which output is which
+those assumptions can be useful, but they are not always correct
+the important point is that bitcoin does not need to reveal a person's name for its transaction history to expose useful information about them
+this is why I don't think we should use the words anonymous and private interchangeably when discussing Bitcoin.
+Its addresses are pseudonymous. Its base-layer transaction history is public
+And those are two very different things
+## Satoshi was still thinking about this in 2010
+there is another part of the history I find particularly interesting
+On 11 August 2010, Satoshi took part in a BitcoinTalk discussion titled Not a suggestion
+the subject was whether bitcoin could avoid storing the full history of transactions in the way it did at the time
+the problem was double-spending
+how could a node know that a coin had not already been spent if it did not have enough information to check the transaction history?
+satoshi explained that verifying the absence of a double-spend required global knowledge of the relevant transactions.
+He then wrote:
+> It's hard to think of how to apply zero-knowledge-proofs in this case.
+i hope you read that again because the context is important
+he was not saying that zero-knowledge proofs were useless, he was discussing a specific problem: how can a node prove that no other spend exists without having to know about all the relevant transactions?
+in other words, how can a network verify the absence of a double-spend?
+that is a different question from whether a proof can hide the details of a payment
+this is important because modern privacy discussions sometimes make it sound as if Satoshi simply overlooked zero-knowledge cryptography
+the historical record is more interesting than that
+satoshi was aware of the idea and was thinking about the difficulty of applying it to bitcoin's double-spending problem
+in fact, the research that followed explored ways to use zero-knowledge proofs to protect transaction information while still allowing a network to verify that transactions follow the rules.
+## from hiding the identity to hiding the payment
+the research did not stop with bitcoin
+In 2013, researchers published Zerocoin: Anonymous Distributed E-Cash from bitcoin
+The paper identified a clear limitation in Bitcoin: its public transaction log meant that privacy depended largely on pseudonyms.
+Zerocoin explored how cryptography could improve bitcoin's privacy by unlinking transactions from their origins
+but it still revealed payment destinations and amounts, it also had limitations in how payments could be made
+In 2014, the same research direction moved further with Zerocash: Decentralized Anonymous Payments from Bitcoin
+Zerocash proposed a payment system using zk-SNARKs that could hide a transaction's origin, destination and amount while still allowing the network to verify that the payment was valid
+this was a different approach from bitcoin's original privacy model
+bitcoin tried to keep public keys disconnected from real-world identities.
+Zerocash explored how to keep more of the transaction itself from public view
+that is a meaningful change
+a network does not necessarily need to see every detail of a payment to check whether the payment follows the rules
+a cryptographic proof can establish that a transaction is valid without revealing all the information used to construct it
+the network could verify the proof without seeing the private information behind it
+this is one of the ideas that made zero-knowledge proofs so important to blockchain privacy
+## what today's privacy systems actually protect
+when people discuss blockchain privacy, they often put every project into the same category
+but hiding a recipient is not the same as hiding an amount
+hiding an amount is not the same as hiding a transaction graph
+and hiding information on-chain does not automatically protect the network activity that happens before a transaction reaches the chain
+it is worth separating the approaches
+a system can hide the recipient while exposing the amount
+another can hide the amount but still reveal information through the wallet or network connection
+a third can let someone prove that they meet a requirement without disclosing their full identity
+those are different protections
+## Bitcoin and Payjoin
+bitcoin remains publicly transparent at the base transaction layer
+but developers have found ways to make certain forms of transaction analysis less reliable
+@payjoindevkit described in BIP 78, allows the sender and receiver to collaborate on constructing a payment, the receiver contributes an input to the transaction
+Why does that matter?
+a normal transaction with multiple inputs may suggest that those inputs belong to one person
+a payjoin transaction can make that assumption unreliable because the receiver also contributes an input
+Payjoin does not hide the transaction amount or turn bitcoin into a confidential payment system
+that is useful, but it is not the same as hiding the transaction itself
+## Monero
+@monero takes a different approach by building privacy into its ordinary transaction model
+It uses several mechanisms to protect different parts of a payment:
+Ring signatures provide sender ambiguity by making it difficult for an outside observer to identify which output is actually being spent
+Stealth addresses create one-time destination addresses, making it harder to connect payments to a recipient's public address
+Ring Confidential Transactions (RingCT) hide transaction amounts while allowing the network to verify the monetary rules
+these mechanisms work together to protect sender, recipient and amount information
+but there are limits
+sender privacy is probabilistic, it depends on the transaction's ring and the surrounding information available to an observer
+monero also uses Dandelion++ to make transaction propagation less directly traceable across the network
+however, its own documentation warns that this does not protect against every network observer
+a user's ISP, VPN provider or certain remote-node configurations can still expose information
+monero is therefore a useful example of how much further transaction privacy can go, but it is not a promise that every part of a user's activity is invisible.
+## Zcash
+@Zcash developed the Zerocash research into a functioning cryptocurrency
+Its shielded transactions use zero-knowledge proofs to protect transaction information
+when two shielded addresses transact, the public ledger does not reveal the sender, recipient, amount or memo in the way a transparent transaction does
+the network can still verify that the transaction is valid
+this is a much stronger form of on-chain transaction confidentiality than bitcoin's original model
+however, Zcash also supports transparent addresses, transactions involving those addresses remain publicly visible
+the use of shielded transactions, the movement of funds between transparent and shielded pools, wallet support and the size of the anonymity set all matter when evaluating the privacy a user actually receives.
+Zcash also illustrates an important idea: privacy and disclosure do not have to be opposites
+its shielded ecosystem has included viewing-key mechanisms that allow selected information to be inspected without handing over spending authority
+the exact capabilities depend on the pool and wallet implementation, so it is important not to assume every address has identical disclosure features
+## privacy is not one feature
+it does not mean that all privacy protections are equally strong
+for example, Monero's sender protection is probabilistic, while recipient and amount protection use different mechanisms
+and Payjoin is not a separate currency, it is a way of constructing a bitcoin payment
+privacy is not one feature. It is a collection of separate protections.
+and also privacy has several parts, a project needs to be clear about which ones it protects
+## The next problem: privacy inside applications
+the biggest development since bitcoin is not limited to cryptocurrencies that hide transaction details
+we are now seeing privacy become part of how smart contracts and applications are designed
+this is important because people do much more on blockchains than send money
+they trade, borrow, lend, vote, manage assets, prove eligibility and interact with applications
+those activities can reveal information that people and businesses may not want to make public
+a trader may not want everyone watching their position
+a business may not want competitors tracking its treasury movements
+a user may want to prove that they meet a requirement without publishing their entire identity or financial history
+different technologies are being used to address these problems
+this is where private smart contracts become important
+The idea is to let applications perform useful work without making every piece of information involved in that work public
+a few projects are approaching this from different directions
+## Aztec: private and public functions in one application
+@aztecnetwork building a privacy-focused Layer 2 on Ethereum, with smart contracts that can contain both private and public functions
+the distinction is in where the work happens
+private functions execute in the user's Private Execution Environment (PXE), which runs on the user's device
+the PXE performs the private computation and generates a zero-knowledge proof
+the proof is sent to the network so that the required result can be verified without sending the private inputs themselves to the sequencer
+public functions work differently, they execute on the network and use public state
+a single transaction can involve both
+this is programmable privacy, developers decide, function by function, which parts of an application stay private and which parts need to be public
+consider a voting application
+a person should be able to cast a vote without publishing their choice, while the final vote count needs to be public so everyone can verify the result. the private part handles the ballot. the public part updates the count
+the application does not need to expose the individual vote to make the final tally verifiable
+that is the kind of design private smart contracts make possible
+the network itself is decentralized, sequencers stake to produce blocks, provers can join permissionlessly, and governance is open
+aztec has positioned this as one of the few fully decentralized L2s on ethereum, without a central operator controlling sequencing or the rollup
+i also think it is important not to overstate what this means
+Aztec's documentation explains that when the PXE queries a node for network state, such as checking whether a nullifier exists, that node can learn which data the user is interested in
+running your own node can reduce that particular exposure.
+private execution does not make every surrounding interaction private. Developers still need to consider public function calls, network requests, transaction timing and the information an application chooses to reveal.
+The interesting part of Aztec is not simply that it hides transactions. It gives developers a way to decide which parts of an application should be private and which parts need to remain public.
+## Oasis Sapphire: confidential execution through a different route
+@OasisProtocol sapphire approaches the problem differently
+It uses a Trusted Execution Environment (TEE) to run confidential smart contracts
+a TEE is a protected hardware environment designed to keep data and computation isolated from the rest of the system
+sapphire supports encrypted transaction inputs and confidential contract state. This allows a contract to process information that should not be publicly visible
+the difference from Aztec is important
+Aztec's private functions use client-side execution and zero-knowledge proofs, oasis sapphire relies on a protected hardware environment
+these are not interchangeable technologies
+a TEE introduces trust assumptions around the hardware, its security, attestation and implementation. Zero-knowledge systems have their own assumptions, including the correctness of circuits, software and proof systems
+both approaches can be useful, they just protect information in different ways
+## Umbra: keeping transfers inside a shielded pool
+I have also been following Umbra's work on Solana, particularly the change from its first version to V2
+in the explanation the Umbra team shared with me, V1 used encrypted token accounts as a way to deposit into a shielded pool
+the pool acted as an intermediary between those accounts and public token accounts or other encrypted token accounts
+for V2, the umbra moved away from that arrangement and focused on a shielded pool
+the idea is that users can make private transfers within the pool rather than moving between separate encrypted token accounts
+that distinction matters because the pool becomes the place where private balances and transfers are managed
+but it is important to understand what the pool does and does not hide
+depositing into a pool and withdrawing from it can reveal information on-chain
+an observer may see the address, asset and amount involved in a deposit or withdrawal
+timing and amounts can also help someone make educated guesses about which movements are connected
+the activity inside the pool is where the privacy protections are intended to do their work
+so I would not describe this as making every part of a user's solana activity private
+It protects a particular part of the transaction flow
+that is still useful, It just needs to be evaluated on those terms
+Umbra's V2 documentation describes its shielded-pool architecture, encrypted balances, zero-knowledge proofs and the mechanisms used to prevent double-spending
+## Privacy Pools: proving something without revealing everything
+privacy pools (built by 0xbow) is a compliant privacy protocol on Ethereum and other chains. It lets users move crypto privately while screening deposits so illicit funds don’t enter the pool
+you deposit (“shield”) ETH or stablecoins from a normal wallet into a pool.
+an Association Set Provider (ASP) run by 0xbow screens the deposit
+Only approved deposits can be used privately. There is no KYC and no global viewing key.
+Zero-knowledge proofs let you prove your funds come from an approved deposit without revealing which one. This breaks the on-chain link between deposit and withdrawal
+It is non-custodial and lives on Ethereum, Arbitrum, Base, Optimism, BNB Chain, and others. The design draws from a 2023 research paper that included Vitalik Buterin. The goal is practical privacy for regular users while keeping the pool free of known bad-actor funds.
+there is another question I find important
+what if someone needs to show that their funds meet a particular requirement without publishing their entire transaction history?
+the Privacy Pools research, Blockchain Privacy and Regulatory Compliance: Towards a Practical Equilibrium, explores one way to approach this.
+it uses zero-knowledge proofs and association sets
+a user can prove that their funds belong to a particular set of deposits without revealing the exact deposit or publishing their entire transaction graph.
+for example, a user may want to demonstrate that their funds are not connected to a defined set of known unlawful sources
+the proof can establish membership in an association set
+it does not prove that a person is universally innocent, nor does it establish that every source of funds is legitimate
+the result depends on the information used to construct the set and the rules applied by the association-set provider.
+the current privacy pools product especially it v2 shows how privacy foocus it is
+privacy pools is an interesting example of selective disclosure: a user can demonstrate a specific property without handing over their entire transaction history.
+that is much closer to Hughes's idea of selective disclosure than a system that treats all information as either completely public or completely hidden
+## Kohaku: what does your wallet reveal before you transact?
+there’s is a part of blockchain privacy that deserves more attention.
+a person can use a private transaction protocol and still reveal information through the wallet they use to access it
+when a wallet checks a balance, it usually asks a remote provider for information about an address.
+that request can tell the provider which address the user is interested in.
+the same problem can appear when a wallet requests transaction history, simulates a transaction or fetches other account information.
+The transaction itself may be private. The requests made before it are another matter.
+This is one of the areas being explored by Kohaku, an Ethereum privacy project described as a reference implementation for a privacy-preserving wallet and an open-source wallet SDK
+and even ethereum has this to said about it being one of the most exciting privacy
+Its work covers several parts of the wallet experience, including privacy protocols, provider abstractions, light-client integrations and post-quantum account tooling
+One area worth watching is private information retrieval (PIR)
+in a normal balance lookup, the server receives an address and returns information about it
+with PIR, the wallet can construct a query that allows the server to return the requested information without learning which address was queried
+and today, at the ongoing devcon more details of its privacy and development was shared alongside with @ambire (privacy default wallet)
+I like the direction because it takes the discussion beyond the transaction
+a wallet is where users manage keys, accounts, permissions and applications. If that layer keeps revealing information, private transactions alone cannot address the whole problem
+## So, have we gone further than satoshi privacy model?
+I think the answer is yes, in specific technical capabilities
+bitcoin original design relies on pseudonymous addresses and a public transaction history
+If we are talking about transaction confidentiality, then yes
+Monero and shielded Zcash transactions protect payment details that bitcoin exposes
+If we are talking about proving that a computation or transaction is valid without exposing all the information behind it, zero-knowledge systems can prove that a transaction or computation follows defined rules without revealing all the information used to produce the result
+Aztec is bringing private execution into smart contracts
+Oasis Sapphire uses confidential hardware execution
+Umbra shielded pool focuses on private transfers
+privacy pools explores how people can demonstrate specific properties about funds without revealing their full transaction history
+Kohaku is making privacy more accessible across ethereum through its open-source, privacy-preserving wallet and SDK, and helping our devs to integrate shielded transactions, post-quantum accounts, and light clients into apps and produts
+these are real developments
+but i would not say the privacy problem has been solved
+a private transaction does not automatically hide the IP address used to submit it
+a private smart contract does not make every public function or interaction private
+a shielded pool does not erase information revealed when funds enter or leave it.
+a TEE does not remove hardware trust assumptions
+a zero-knowledge proof does not protect a user whose device has been compromised
+and a privacy feature that people cannot understand or use properly may offer less protection in practice than its technical description suggests
+we have to look at the whole path: the wallet, the device, the application, the network, the contract and the information that eventually becomes public
+so we have made real progress, but we still have to make it more better where everyone can use it
+## what should be public, and what should stay private?
+for years, blockchain has been built around public state
+anyone can inspect balances, follow transactions and analyse activity
+that transparency has made independent verification possible, but it has also made personal and business activity visible in ways that are difficult to justify
+i don't believe every part of a blockchain should be hidden and that we you see me write and talk about selective disclosure
+public institutions should be accountable
+public spending should be open to scrutiny
+networks should provide ways for people to verify that the rules are being followed and the claims about their operation to be verify
+but i also don't think a person's savings, earning, private payments, investment positions, identity documents and business activity should not automatically become public just because they use a blockchain
+those requirements can exist together
+a person should be able to prove they are eligible for a service without handing over every detail of their identity
+a business should be able to settle a payment without exposing its entire financial position to competitors
+a voter should be able to cast a private ballot while the final result remains publicly verifiable.
+a wallet should be able to check a balance without telling a remote provider which account its owner is looking at
+these are not arguments for hiding everything
+they are arguments for giving people control over what they disclose.
+that is why I keep coming back to Hughes's definition of privacy
+> Privacy is the power to selectively reveal oneself to the world.
+It is a much more useful standard than simply asking whether a project has private transactions
+## Bitcoin started an important part of the work, It did not finish it
+whenever i read section 10 of the bitcoin whitepaper by satoshi on privacy, what always standout to me is not that bitcoin failed to solve every privacy problem
+it is that satoshi was someone who understood and recognised the tension between a public transaction system and personal privacy, then proposed a practical compromise within the design he was building
+the cypherpunks had been asking a broader question for years: how can people use digital systems without surrendering information they do not need to reveal?
+bitcoin answered an important part of that question
+the researchers who came after him pushed the work further
+Chaum explored untraceable digital payments
+Zerocoin and Zerocash advanced transaction privacy
+Monero and Zcash brought different forms of confidential payments into use
+So, have we surpassed Satoshi?
+In some technical capabilities, absolutely
+but the wider cypherpunk goal is not simply to hide transactions, it is to give people control over what they reveal without losing the ability to verify what matters
+newer systems are taking privacy into smart contracts, wallets, identity and selective disclosure.
+each approach has different strengths and limitations
+and that is what i want you reading this to know to when you evaluate privacy projects
+not just the claims on a website
+not just the technology name
+not just whether a transaction is described as private
+look at what the system actually hides
+look at what remains visible
+find out who can access the information, what assumptions the system depends on and what happens when someone uses it in the real world
+the original cypherpunk question is still worth asking:
+> Why should a system learn more about us than it needs to do its job?
+bitcoin made it possible to verify money without relying on a bank
+the work happening now is about giving people more control over the information they reveal while keeping that ability to verify
+that is the part of the privacy movement i want to keep studying
+## Primary sources and further reading
+David Chaum, Blind Signatures for Untraceable Payments (1982).
+Timothy C. May, The Crypto Anarchist Manifesto.
+Eric Hughes, A Cypherpunk's Manifesto (9 March 1993).
+Wei Dai, b-money (1998). Adam Back, Hashcash.
+Satoshi Nakamoto, Bitcoin: A Peer-to-Peer Electronic Cash System (2008), section 10.
+Satoshi Nakamoto, BitcoinTalk discussion: Not a suggestion (11 August 2010).
+BIP 78: A Simple Payjoin Proposal.
+Miers et al., Zerocoin (IEEE Security & Privacy, 2013). Ben-Sasson et al., Zerocash (IEEE Security & Privacy, 2014).
+Monero technical specifications. Zcash documentation: Addresses and Value Pools.
+Aztec, Oasis Sapphire and Umbra V2 documentation.
+Privacy Pools research paper and documentation.
+Kohaku, Ethereum privacy tooling. Ethereum Foundation Reads, PIR for wallets.</script>
+<script>
+for(const l of document.getElementById('t').textContent.split('\n')){if(!l.trim())continue;
+const m=l.match(/^(## |> )?(.*)/),e=document.createElement(m[1]=='## '?'h2':m[1]?'blockquote':'p');e.textContent=m[2];document.querySelector('main').append(e)}
+</script></body></html>
