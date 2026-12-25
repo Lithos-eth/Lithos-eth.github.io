@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>lithos | writing on privacy and web3</title>
+<meta name="description" content="lithos writes about decentralised privacy with no back doors, web3, and learning to build.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,800&family=Newsreader:opsz,wght@6..72,400&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f7ff;--ink:#17123a;--blue:#3b2fe0;--pink:#ff4f9a;--sun:#ffc533;--mint:#2fe0a5;--on:#17123a}
+@media(prefers-color-scheme:dark){:root{color-scheme:dark;--bg:#100c2b;--ink:#f1efff;--blue:#8f86ff}}
+*{box-sizing:border-box;margin:0}
+body{background:var(--bg);color:var(--ink);font:1.2rem/1.65 Newsreader,Georgia,serif}
+h1,h2,summary,nav,.tag,button{font-family:'Bricolage Grotesque',system-ui,sans-serif}
+a{color:inherit;text-underline-offset:4px}
+.wrap{max-width:62rem;margin:auto;padding:0 1.25rem}
+nav{display:flex;justify-content:space-between;flex-wrap:wrap;gap:1rem;padding-top:1.5rem;font-weight:800}
+nav div{display:flex;gap:1.25rem;font-weight:500}
+header{padding:4.5rem 0 4rem}
+h1{font-size:clamp(2.7rem,9vw,6.2rem);line-height:1.08;letter-spacing:-.035em;font-weight:800}
+button{font:inherit;color:var(--on);background:var(--pink);border:0;border-radius:.12em;padding:0 .12em;cursor:pointer}
+button:nth-of-type(2){background:var(--sun)}
+button:nth-of-type(3){background:var(--mint)}
+button[aria-pressed=false]{color:transparent}
+button[aria-pressed=false]:hover{filter:brightness(1.12)}
+:focus-visible{outline:3px solid var(--blue);outline-offset:3px}
+header p{max-width:34rem;margin-top:1.75rem;font-size:1.35rem}
+h2{font-size:2rem;margin-bottom:1.25rem}
+details{color:var(--on);background:var(--mint);border-radius:1.25rem;margin-bottom:1rem}
+details:nth-of-type(2){background:var(--sun)}
+details:nth-of-type(3n){background:var(--pink)}
+summary{cursor:pointer;padding:1.5rem;font-weight:800;font-size:clamp(1.3rem,3.5vw,2rem);line-height:1.2}
+.tag{display:block;font-size:.9rem;font-weight:500;margin-bottom:.35rem}
+.body{padding:0 1.5rem 1.5rem;max-width:40rem;white-space:pre-line}
+section{padding-bottom:4rem}
+.thread{display:block;text-decoration:none;background:#3b2fe0;color:#fff;border-radius:1.25rem;padding:1.75rem 1.5rem;margin-bottom:1rem;font:800 clamp(1.5rem,4vw,2.4rem)/1.2 'Bricolage Grotesque',system-ui,sans-serif}
+.thread span{display:block;font-size:1rem;font-weight:500;margin-top:.5rem;text-decoration:underline}
+.thread:hover{filter:brightness(1.12)}
+.about{background:#3b2fe0;color:#fff;padding:3.5rem 0}
+.about p{max-width:38rem;margin-bottom:1rem}
+footer{padding-top:2rem;padding-bottom:2rem}
+</style>
+</head>
+<body>
+<nav class="wrap"><span>lithos</span><div><a href="#writing">writing</a><a href="#about">about</a><a href="https://x.com/Lithos_eth">x</a><a href="https://github.com/Lithos-eth">github</a></div></nav>
+
+<header class="wrap">
+<h1>you choose <button aria-pressed="false">what</button> they get to <button aria-pressed="false">know</button> about <button aria-pressed="false">you.</button></h1>
+<p>i write about privacy that is fully decentralised, with no back door. tap the covered words. that choice is the whole point.</p>
+</header>
+
+<main class="wrap">
+<section id="writing">
+<h2>writing</h2>
+
+<a class="thread" href="bitcoin-privacy.html">bitcoin is public by design, satoshi knew that came with a privacy problem<span>read the article</span></a>
+<a class="thread" href="https://x.com/Lithos_eth/status/2133818944242733254">my thread on mirage<span>read it on x</span></a>
+
+<!-- To add a post, copy one <details> block and change the text. -->
+<details>
+<summary><span class="tag">privacy tools</span>your payment is private. the note explaining why probably isn’t.</summary>
+<div class="body">our plans, drafts and half-finished ideas sit in apps that can open them. we type them on phones that weren’t built for privacy, with ai baked in before we touched them.
+
+i can’t fix every layer.
+
+i can choose where i write.
+
+i use ddocs by @fileverse on my phone and on web. my words are encrypted before they leave my device, i can write offline, and if the app goes down my backup key still gets my docs out.
+
+it won’t save you from a compromised phone. it does stop the app from reading your page.
+
+open the last thing you wrote. who else can?</div>
+</details>
+
+<details>
+<summary><span class="tag">onchain privacy</span>i pasted my own wallet address into a website. i didn’t like what i saw.</summary>
+<div class="body">no wallet connection. no sign up. just a public address, which anyone can copy.
+
+i already knew my transactions were public. seeing how much could be linked back to me is what got me.
+
+most of us think we’re fine as long as we don’t post our address everywhere. but use it in a few places and the trail starts, and onchain history stays there.
+
+privacy can’t stop at the coin or the wallet. if the chain and the apps around it leave everything open, your address will keep selling you out.
+
+check yours at <a href="https://nymis.io">nymis.io</a>, and keep the address to yourself.</div>
+</details>
+</section>
+</main>
+
+<div class="about" id="about"><div class="wrap">
+<h2>about</h2>
+<p>privacy is more than a private transfer. it runs through your connection, your phone, the apps you write in and the chain you use.</p>
+<p>i’m also learning to program, and i’ll share that here as i go.</p>
+</div></div>
+
+<footer class="wrap">written by lithos. follow on <a href="https://x.com/Lithos_eth">x</a>, code on <a href="https://github.com/Lithos-eth">github</a>.</footer>
+
+<script>
+document.querySelectorAll('h1 button').forEach(b=>b.onclick=()=>b.setAttribute('aria-pressed',b.getAttribute('aria-pressed')!=='true'))
+</script>
+</body>
+</html>
